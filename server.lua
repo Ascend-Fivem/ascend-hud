@@ -1,0 +1,73 @@
+local Ascend = exports['ascend']:GetCoreObject({ 'Functions', 'Commands' })
+local ResetStress = false
+
+Ascend.Commands.Add('cash', 'Check Cash Balance', {}, false, function(source, _)
+    local Player = exports['ascend']:GetPlayer(source)
+    local cashamount = Player.PlayerData.money.cash
+    TriggerClientEvent('hud:client:ShowAccounts', source, 'cash', cashamount)
+end)
+
+Ascend.Commands.Add('bank', 'Check Bank Balance', {}, false, function(source, _)
+    local Player = exports['ascend']:GetPlayer(source)
+    local bankamount = Player.PlayerData.money.bank
+    TriggerClientEvent('hud:client:ShowAccounts', source, 'bank', bankamount)
+end)
+
+Ascend.Commands.Add('dev', 'Enable/Disable developer Mode', {}, false, function(source, _)
+    TriggerClientEvent('ascend-admin:client:ToggleDevmode', source)
+end, 'admin')
+
+RegisterNetEvent('hud:server:GainStress', function(amount)
+    if Config.DisableStress then return end
+    local src = source
+    local Player = exports['ascend']:GetPlayer(src)
+    local Job = Player.PlayerData.job.name
+    local JobType = Player.PlayerData.job.type
+    local newStress
+    if not Player or Config.WhitelistedJobs[JobType] or Config.WhitelistedJobs[Job] then return end
+    if not ResetStress then
+        if not Player.PlayerData.metadata['stress'] then
+            Player.PlayerData.metadata['stress'] = 0
+        end
+        newStress = Player.PlayerData.metadata['stress'] + amount
+        if newStress <= 0 then newStress = 0 end
+    else
+        newStress = 0
+    end
+    if newStress > 100 then
+        newStress = 100
+    end
+    Player.SetMetaData('stress', newStress)
+    TriggerClientEvent('hud:client:UpdateStress', src, newStress)
+    TriggerClientEvent('Ascend:Notify', src, Lang:t('notify.stress_gain'), 'error', 1500)
+end)
+
+RegisterNetEvent('hud:server:RelieveStress', function(amount)
+    if Config.DisableStress then return end
+    local src = source
+    if type(amount) ~= 'number' then return end
+    amount = math.floor(amount)
+    if amount <= 0 or amount > 100 then return end
+    local Player = exports['ascend']:GetPlayer(src)
+    local newStress
+    if not Player then return end
+    if not ResetStress then
+        if not Player.PlayerData.metadata['stress'] then
+            Player.PlayerData.metadata['stress'] = 0
+        end
+        newStress = Player.PlayerData.metadata['stress'] - amount
+        if newStress <= 0 then newStress = 0 end
+    else
+        newStress = 0
+    end
+    if newStress > 100 then
+        newStress = 100
+    end
+    Player.SetMetaData('stress', newStress)
+    TriggerClientEvent('hud:client:UpdateStress', src, newStress)
+    TriggerClientEvent('Ascend:Notify', src, Lang:t('notify.stress_removed'))
+end)
+
+Ascend.Functions.CreateCallback('hud:server:getMenu', function(_, cb)
+    cb(Config.Menu)
+end)
