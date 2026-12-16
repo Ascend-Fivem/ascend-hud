@@ -1,26 +1,26 @@
-local ascend-base = exports['ascend-base']:GetCoreObject({ 'Functions', 'Commands' })
+local Ascend = exports['Ascend']:GetCoreObject({ 'Functions', 'Commands' })
 local ResetStress = false
 
-ascend-base.Commands.Add('cash', 'Check Cash Balance', {}, false, function(source, _)
-    local Player = exports['ascend-base']:GetPlayer(source)
+Ascend.Commands.Add('cash', 'Check Cash Balance', {}, false, function(source, _)
+    local Player = exports['Ascend']:GetPlayer(source)
     local cashamount = Player.PlayerData.money.cash
     TriggerClientEvent('hud:client:ShowAccounts', source, 'cash', cashamount)
 end)
 
-ascend-base.Commands.Add('bank', 'Check Bank Balance', {}, false, function(source, _)
-    local Player = exports['ascend-base']:GetPlayer(source)
+Ascend.Commands.Add('bank', 'Check Bank Balance', {}, false, function(source, _)
+    local Player = exports['Ascend']:GetPlayer(source)
     local bankamount = Player.PlayerData.money.bank
     TriggerClientEvent('hud:client:ShowAccounts', source, 'bank', bankamount)
 end)
 
-ascend-base.Commands.Add('dev', 'Enable/Disable developer Mode', {}, false, function(source, _)
-    TriggerClientEvent('ascend-base-admin:client:ToggleDevmode', source)
+Ascend.Commands.Add('dev', 'Enable/Disable developer Mode', {}, false, function(source, _)
+    TriggerClientEvent('Ascend-admin:client:ToggleDevmode', source)
 end, 'admin')
 
 RegisterNetEvent('hud:server:GainStress', function(amount)
     if Config.DisableStress then return end
     local src = source
-    local Player = exports['ascend-base']:GetPlayer(src)
+    local Player = exports['Ascend']:GetPlayer(src)
     local Job = Player.PlayerData.job.name
     local JobType = Player.PlayerData.job.type
     local newStress
@@ -39,7 +39,7 @@ RegisterNetEvent('hud:server:GainStress', function(amount)
     end
     Player.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
-    TriggerClientEvent('ascend-base:Notify', src, Lang:t('notify.stress_gain'), 'error', 1500)
+    TriggerClientEvent('Ascend:Notify', src, Lang:t('notify.stress_gain'), 'error', 1500)
 end)
 
 RegisterNetEvent('hud:server:RelieveStress', function(amount)
@@ -48,7 +48,7 @@ RegisterNetEvent('hud:server:RelieveStress', function(amount)
     if type(amount) ~= 'number' then return end
     amount = math.floor(amount)
     if amount <= 0 or amount > 100 then return end
-    local Player = exports['ascend-base']:GetPlayer(src)
+    local Player = exports['Ascend']:GetPlayer(src)
     local newStress
     if not Player then return end
     if not ResetStress then
@@ -65,9 +65,9 @@ RegisterNetEvent('hud:server:RelieveStress', function(amount)
     end
     Player.SetMetaData('stress', newStress)
     TriggerClientEvent('hud:client:UpdateStress', src, newStress)
-    TriggerClientEvent('ascend-base:Notify', src, Lang:t('notify.stress_removed'))
+    TriggerClientEvent('Ascend:Notify', src, Lang:t('notify.stress_removed'))
 end)
 
-ascend-base.Functions.CreateCallback('hud:server:getMenu', function(_, cb)
+Ascend.Functions.CreateCallback('hud:server:getMenu', function(_, cb)
     cb(Config.Menu)
 end)
