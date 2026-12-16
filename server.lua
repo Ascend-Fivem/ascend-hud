@@ -1,14 +1,14 @@
-local Ascend = exports['Ascend']:GetCoreObject({ 'Functions', 'Commands' })
+local Ascend = exports['ascend-base']:GetCoreObject({ 'Functions', 'Commands' })
 local ResetStress = false
 
 Ascend.Commands.Add('cash', 'Check Cash Balance', {}, false, function(source, _)
-    local Player = exports['Ascend']:GetPlayer(source)
+    local Player = exports['ascend-base']:GetPlayer(source)
     local cashamount = Player.PlayerData.money.cash
     TriggerClientEvent('hud:client:ShowAccounts', source, 'cash', cashamount)
 end)
 
 Ascend.Commands.Add('bank', 'Check Bank Balance', {}, false, function(source, _)
-    local Player = exports['Ascend']:GetPlayer(source)
+    local Player = exports['ascend-base']:GetPlayer(source)
     local bankamount = Player.PlayerData.money.bank
     TriggerClientEvent('hud:client:ShowAccounts', source, 'bank', bankamount)
 end)
@@ -20,7 +20,7 @@ end, 'admin')
 RegisterNetEvent('hud:server:GainStress', function(amount)
     if Config.DisableStress then return end
     local src = source
-    local Player = exports['Ascend']:GetPlayer(src)
+    local Player = exports['ascend-base']:GetPlayer(src)
     local Job = Player.PlayerData.job.name
     local JobType = Player.PlayerData.job.type
     local newStress
@@ -48,7 +48,7 @@ RegisterNetEvent('hud:server:RelieveStress', function(amount)
     if type(amount) ~= 'number' then return end
     amount = math.floor(amount)
     if amount <= 0 or amount > 100 then return end
-    local Player = exports['Ascend']:GetPlayer(src)
+    local Player = exports['ascend-base']:GetPlayer(src)
     local newStress
     if not Player then return end
     if not ResetStress then
