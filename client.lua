@@ -1,4 +1,4 @@
-local Ascend = exports['ascend-']:GetCoreObject({ 'Functions' })
+local Ascend = exports['ascend-base']:GetCoreObject({ 'Functions' })
 local PlayerData = Ascend.Functions.GetPlayerData()
 local config = Config
 local speedMultiplier = config.UseMPH and 2.23694 or 3.6
