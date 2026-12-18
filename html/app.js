@@ -508,96 +508,96 @@ document.onkeyup = function (data) {
 
 function closeMenu() {
     $("#openmenu").fadeOut(550);
-    $.post("https://qb-hud/closeMenu");
+    $.post("https://ascend-hud/closeMenu");
 }
 function restartHud() {
     closeMenu();
-    $.post("https://qb-hud/restartHud");
+    $.post("https://ascend-hud/restartHud");
 }
 function resetStorage() {
     closeMenu();
-    $.post("https://qb-hud/resetStorage");
+    $.post("https://ascend-hud/resetStorage");
 }
 function showOutMap() {
-    $.post("https://qb-hud/showOutMap");
+    $.post("https://ascend-hud/showOutMap");
 }
 function showOutCompass() {
-    $.post("https://qb-hud/showOutCompass");
+    $.post("https://ascend-hud/showOutCompass");
 }
 function showFollowCompass() {
-    $.post("https://qb-hud/showFollowCompass");
+    $.post("https://ascend-hud/showFollowCompass");
 }
 function openMenuSounds() {
-    $.post("https://qb-hud/openMenuSounds");
+    $.post("https://ascend-hud/openMenuSounds");
 }
 function resetHudSounds() {
-    $.post("https://qb-hud/resetHudSounds");
+    $.post("https://ascend-hud/resetHudSounds");
 }
 function checklistSounds() {
-    $.post("https://qb-hud/checklistSounds");
+    $.post("https://ascend-hud/checklistSounds");
 }
 function showMapNotif() {
-    $.post("https://qb-hud/showMapNotif");
+    $.post("https://ascend-hud/showMapNotif");
 }
 function showFuelAlert() {
-    $.post("https://qb-hud/showFuelAlert");
+    $.post("https://ascend-hud/showFuelAlert");
 }
 function showCinematicNotif() {
-    $.post("https://qb-hud/showCinematicNotif");
+    $.post("https://ascend-hud/showCinematicNotif");
 }
 function dynamicHealth() {
-    $.post("https://qb-hud/dynamicHealth");
+    $.post("https://ascend-hud/dynamicHealth");
 }
 function dynamicArmor() {
-    $.post("https://qb-hud/dynamicArmor");
+    $.post("https://ascend-hud/dynamicArmor");
 }
 function dynamicHunger() {
-    $.post("https://qb-hud/dynamicHunger");
+    $.post("https://ascend-hud/dynamicHunger");
 }
 function dynamicThirst() {
-    $.post("https://qb-hud/dynamicThirst");
+    $.post("https://ascend-hud/dynamicThirst");
 }
 function dynamicStress() {
-    $.post("https://qb-hud/dynamicStress");
+    $.post("https://ascend-hud/dynamicStress");
 }
 function dynamicOxygen() {
-    $.post("https://qb-hud/dynamicOxygen");
+    $.post("https://ascend-hud/dynamicOxygen");
 }
 function dynamicEngine() {
-    $.post("https://qb-hud/dynamicEngine");
+    $.post("https://ascend-hud/dynamicEngine");
 }
 function dynamicNitro() {
-    $.post("https://qb-hud/dynamicNitro");
+    $.post("https://ascend-hud/dynamicNitro");
 }
 function ToggleMapShape() {
-    $.post("https://qb-hud/ToggleMapShape");
+    $.post("https://ascend-hud/ToggleMapShape");
 }
 function changeFPS() {
-    $.post("https://qb-hud/changeFPS");
+    $.post("https://ascend-hud/changeFPS");
 }
 function ToggleMapBorders() {
-    $.post("https://qb-hud/ToggleMapBorders");
+    $.post("https://ascend-hud/ToggleMapBorders");
 }
 function HideMap() {
-    $.post("https://qb-hud/HideMap");
+    $.post("https://ascend-hud/HideMap");
 }
 function changeCompassFPS() {
-    $.post("https://qb-hud/changeCompassFPS");
+    $.post("https://ascend-hud/changeCompassFPS");
 }
 function showCompassBase() {
-    $.post("https://qb-hud/showCompassBase");
+    $.post("https://ascend-hud/showCompassBase");
 }
 function showStreetsNames() {
-    $.post("https://qb-hud/showStreetsNames");
+    $.post("https://ascend-hud/showStreetsNames");
 }
 function showPointerIndex() {
-    $.post("https://qb-hud/showPointerIndex");
+    $.post("https://ascend-hud/showPointerIndex");
 }
 function showDegreesNum() {
-    $.post("https://qb-hud/showDegreesNum");
+    $.post("https://ascend-hud/showDegreesNum");
 }
 function cinematicMode() {
-    $.post("https://qb-hud/cinematicMode");
+    $.post("https://ascend-hud/cinematicMode");
 }
 
 $(document).ready(function () {
