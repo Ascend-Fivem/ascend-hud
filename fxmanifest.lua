@@ -6,6 +6,7 @@ description 'Heads-up display letting players track their hunger, thirst, stress
 version '1.0.0'
 
 shared_scripts {
+    '@ascend-base/bridge/qb/names.lua', -- keep first
     '@ascend-base/shared/locale.lua',
     'locales/en.lua',
     'locales/*.lua',
@@ -24,3 +25,5 @@ files {
     'html/responsive.css',
     'html/app.js',
 }
+
+provide 'qb-hud'
