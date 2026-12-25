@@ -15,7 +15,8 @@ div#openmenu {
 }
 .brand-logo {
     width: 25%;
-} /* when using an svg all you need to change is the width and it will resize it */
+    max-width: 230px; /* keeps it above the line on ultrawide and 4K screens */
+} /* change the width to resize the logo, the height follows */
 
 /* Menu tab & panel styles */
 .text-tabcolor {
