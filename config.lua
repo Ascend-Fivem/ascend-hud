@@ -1,13 +1,20 @@
 Config = {}
-Config.OpenMenu = 'I'             -- https://docs.fivem.net/docs/game-references/input-mapper-parameter-ids/keyboard/
-Config.StressChance = 0.1         -- Default: 10% -- Percentage Stress Chance When Shooting (0-1)
-Config.UseMPH = true              -- If true speed math will be done as MPH, if false KPH will be used (YOU HAVE TO CHANGE CONTENT IN STYLES.CSS TO DISPLAY THE CORRECT TEXT)
-Config.MinimumStress = 50         -- Minimum Stress Level For Screen Shaking
-Config.MinimumSpeedUnbuckled = 50 -- Going Over This Speed Unbuckled Will Cause Stress
-Config.MinimumSpeed = 100         -- Going Over This Speed While Buckled Will Cause Stress
-Config.DisableStress = false      -- If true will disable stress completely for all players
+Config.OpenMenu = 'I'             -- The key of the menu. Each player can change it in Settings > ZexM
+Config.UseMPH = true              -- true: MPH, false: KM/H
+Config.MaxSpeed = 160             -- The speed that fills the dial, in this unit
+
+-- Names shown next to the compass. ZexM can't tell a script the name of a street, so these are yours:
+-- { name = 'Police station', x = 100.0, y = 200.0, radius = 80.0 },
+Config.Places = {}
 
 -- Stress
+Config.DisableStress = false      -- If true will disable stress completely for all players
+Config.StressRelief = 2           -- Stress that goes away by itself each minute. 0: only with items
+Config.StressChance = 0.1         -- Default: 10% -- Percentage Stress Chance When Shooting (0-1)
+Config.MinimumStress = 50         -- Minimum Stress Level For Screen Shaking
+Config.MinimumSpeed = 100         -- Going Over This Speed Will Cause Stress
+Config.MinimumSpeedUnbuckled = 50 -- The Same Without The Seatbelt. Only Used With A Seatbelt Script
+
 Config.WhitelistedWeaponArmed = { -- Disable showing armed icon from weapons in this table
     -- miscellaneous
     [`weapon_petrolcan`] = true,
@@ -55,28 +62,16 @@ Config.WhitelistedWeaponStress = { -- Disable gaining stress from weapons in thi
     [`weapon_fireextinguisher`] = true
 }
 
-Config.VehClassStress = { -- Enable/Disable gaining stress from vehicle classes in this table
-    ['0'] = true,         -- Compacts
-    ['1'] = true,         -- Sedans
-    ['2'] = true,         -- SUVs
-    ['3'] = true,         -- Coupes
-    ['4'] = true,         -- Muscle
-    ['5'] = true,         -- Sports Classics
-    ['6'] = true,         -- Sports
-    ['7'] = true,         -- Super
-    ['8'] = true,         -- Motorcycles
-    ['9'] = true,         -- Off Road
-    ['10'] = true,        -- Industrial
-    ['11'] = true,        -- Utility
-    ['12'] = true,        -- Vans
-    ['13'] = false,       -- Cycles
-    ['14'] = false,       -- Boats
-    ['15'] = false,       -- Helicopters
-    ['16'] = false,       -- Planes
-    ['18'] = false,       -- Emergency
-    ['19'] = false,       -- Military
-    ['20'] = false,       -- Commercial
-    ['21'] = false        -- Trains
+-- Gaining stress from speeding, by the category of the vehicle in ascend-base/shared/vehicles.lua.
+-- A category that is not here gives stress.
+Config.VehicleStress = {
+    cycles = false,
+    boats = false,
+    helicopters = false,
+    planes = false,
+    emergency = false,
+    military = false,
+    commercial = false
 }
 
 Config.WhitelistedVehicles = { -- Disable gaining stress from speeding in any vehicle in this table
@@ -146,32 +141,36 @@ Config.EffectInterval = {
     }
 }
 
+-- What a new player starts with. They can change all of it in the menu.
 Config.Menu = {
-    isOutMapChecked = false,            -- isOutMapChecked
-    isOutCompassChecked = false,        -- isOutMapChecked
-    isCompassFollowChecked = true,      -- isCompassFollowChecked
-    isOpenMenuSoundsChecked = true,     -- isOpenMenuSoundsChecked
-    isResetSoundsChecked = true,        -- isResetSoundsChecked
-    isListSoundsChecked = true,         -- isListSoundsChecked
-    isMapNotifChecked = true,           -- isMapNotifChecked
-    isLowFuelChecked = true,            -- isLowFuelChecked
-    isCinematicNotifChecked = true,     -- isCinematicNotifChecked
-    isDynamicHealthChecked = true,      -- isDynamicHealthChecked
-    isDynamicArmorChecked = true,       -- isDynamicArmorChecked
-    isDynamicHungerChecked = true,      -- isDynamicHungerChecked
-    isDynamicThirstChecked = true,      -- isDynamicThirstChecked
-    isDynamicStressChecked = true,      -- isDynamicStressChecked
-    isDynamicOxygenChecked = true,      -- isDynamicOxygenChecked
-    isChangeFPSChecked = true,          -- isChangeFPSChecked
-    isHideMapChecked = false,           -- isHideMapChecked
-    isToggleMapBordersChecked = true,   -- isToggleMapBordersChecked
-    isDynamicEngineChecked = true,      -- isDynamicEngineChecked
-    isDynamicNitroChecked = true,       -- isDynamicNitroChecked
-    isChangeCompassFPSChecked = true,   -- isChangeCompassFPSChecked
-    isCompassShowChecked = true,        -- isShowCompassChecked
-    isShowStreetsChecked = true,        -- isShowStreetsChecked
-    isPointerShowChecked = true,        -- isPointerShowChecked
-    isDegreesShowChecked = true,        -- isDegreesShowChecked
-    isCinematicModeChecked = false,     -- isCinematicModeChecked
-    isToggleMapShapeChecked = 'square', -- isToggleMapShapeChecked
+    -- Map and compass
+    minimap = true,
+    minimapOnlyInVehicle = true,
+    minimapBorder = true,
+    compass = true,
+    compassOnlyInVehicle = true,
+    compassFollowCam = true, -- false: it follows the character
+    streets = true,          -- your places, and the distance of the waypoint
+    pointer = true,
+    degrees = true,
+
+    -- true: always on the screen. false: only when it is not full (or not empty, for armor, stress and nitro)
+    alwaysHealth = true,
+    alwaysArmor = false,
+    alwaysHunger = false,
+    alwaysThirst = false,
+    alwaysStress = false,
+    alwaysEngine = false,
+    alwaysNitro = false,
+
+    -- Smoother, and more work for the PC
+    smoothSpeedometer = false,
+    smoothCompass = false,
+
+    -- Sounds and messages
+    menuSounds = true,
+    resetSounds = true,
+    clickSounds = true,
+    lowFuelAlert = true,
+    cinematicMessages = true
 }
